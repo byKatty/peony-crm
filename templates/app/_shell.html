@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="app-shell">
+  <aside class="app-sidebar">
+    <nav>
+      <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Обзор</a>
+      <a href="{% url 'deals' %}" class="{% if request.resolver_match.url_name == 'deals' %}active{% endif %}">Сделки</a>
+      <a href="{% url 'tasks' %}" class="{% if request.resolver_match.url_name == 'tasks' %}active{% endif %}">Задачи</a>
+      <a href="{% url 'chat' %}" class="{% if request.resolver_match.url_name == 'chat' %}active{% endif %}">Чат</a>
+      <a href="{% url 'analytics' %}" class="{% if request.resolver_match.url_name == 'analytics' %}active{% endif %}">Аналитика</a>
+      <a href="{% url 'ai' %}" class="{% if request.resolver_match.url_name == 'ai' %}active{% endif %}">AI-ассистент</a>
+      {% if user.role == "owner" or user.role == "manager" %}
+        <a href="{% url 'team' %}" class="{% if request.resolver_match.url_name == 'team' %}active{% endif %}">Команда</a>
+      {% endif %}
+    </nav>
+  </aside>
+  <main class="app-content">
+    {% block app_content %}{% endblock %}
+  </main>
+</div>
+{% endblock %}

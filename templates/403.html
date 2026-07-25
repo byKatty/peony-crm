@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Доступ запрещён — Peony CRM{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="card" style="text-align:center;">
+    <h1 class="page-title">Доступ запрещён</h1>
+    <p class="form-footer">У вашей роли нет доступа к этому разделу.</p>
+    <a href="{% url 'dashboard' %}" class="form-footer">Вернуться в кабинет</a>
+  </div>
+</div>
+{% endblock %}

@@ -5,6 +5,7 @@ from django.shortcuts import redirect, render
 
 from apps.organizations.models import Organization
 
+from .decorators import role_required
 from .forms import RegistrationForm
 from .models import User
 
@@ -49,4 +50,16 @@ def register_view(request):
 
 @login_required
 def dashboard_view(request):
-    return render(request, "accounts/dashboard.html")
+    return render(request, "app/dashboard.html")
+
+
+@login_required
+@role_required(User.Role.OWNER, User.Role.MANAGER)
+def team_view(request):
+    members = request.user.organization.members.order_by("username")
+    return render(request, "app/team.html", {"members": members})
+
+
+@login_required
+def placeholder_view(request, section_title):
+    return render(request, "app/placeholder.html", {"section_title": section_title})

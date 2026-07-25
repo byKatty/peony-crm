@@ -13,4 +13,10 @@ urlpatterns = [
     ),
     path("logout/", auth_views.LogoutView.as_view(), name="logout"),
     path("dashboard/", views.dashboard_view, name="dashboard"),
+    path("team/", views.team_view, name="team"),
+    path("deals/", views.placeholder_view, {"section_title": "Сделки"}, name="deals"),
+    path("tasks/", views.placeholder_view, {"section_title": "Задачи"}, name="tasks"),
+    path("chat/", views.placeholder_view, {"section_title": "Чат"}, name="chat"),
+    path("analytics/", views.placeholder_view, {"section_title": "Аналитика"}, name="analytics"),
+    path("ai/", views.placeholder_view, {"section_title": "AI-ассистент"}, name="ai"),
 ]

@@ -11,6 +11,7 @@
   --petal: #F2578B;
   --petal-deep: #B9316A;
   --petal-light: #FFD3E4;
+  --petal-pale: #FFE9F1;
   --leaf-deep: #5F8360;
   --error: #C0392B;
   --radius-md: 20px;
@@ -189,4 +190,71 @@ code.invite-code{
   padding: 3px 8px;
   border-radius: 6px;
   font-size: 14px;
+}
+
+/* ---------- App shell (sidebar layout for logged-in pages) ---------- */
+.app-shell{
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - 118px); /* viewport minus demo banner + header */
+}
+.app-sidebar{
+  width: 220px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid rgba(178,50,100,0.1);
+  padding: 24px 0;
+}
+.app-sidebar nav{ display: flex; flex-direction: column; }
+.app-sidebar nav a{
+  display: block;
+  padding: 11px 24px;
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14.5px;
+  border-right: 3px solid transparent;
+}
+.app-sidebar nav a:hover{ background: var(--bg-soft); color: var(--petal-deep); }
+.app-sidebar nav a.active{
+  background: var(--petal-pale);
+  color: var(--petal-deep);
+  border-right-color: var(--petal);
+}
+.app-content{ flex: 1; padding: 40px; min-width: 0; }
+
+.section-placeholder{
+  background: #fff;
+  border: 1px dashed rgba(178,50,100,0.25);
+  border-radius: var(--radius-md);
+  padding: 48px 32px;
+  text-align: center;
+  color: var(--ink-soft);
+}
+.section-placeholder h1{
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+
+.team-list{ background: #fff; border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 14px 40px -18px rgba(178,50,100,0.22); }
+.team-list .row{
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 22px; border-bottom: 1px dashed rgba(178,50,100,0.15);
+}
+.team-list .row:last-child{ border-bottom: none; }
+.team-list .name{ font-weight: 700; flex: 1; }
+.team-list .role-badge{
+  font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 100px;
+  background: var(--bg-soft); color: var(--petal-deep);
+}
+
+@media (max-width: 760px){
+  .app-shell{ flex-direction: column; }
+  .app-sidebar{ width: 100%; border-right: none; border-bottom: 1px solid rgba(178,50,100,0.1); padding: 12px 0; }
+  .app-sidebar nav{ flex-direction: row; flex-wrap: wrap; padding: 0 12px; gap: 4px; }
+  .app-sidebar nav a{ border-right: none; border-radius: 100px; padding: 8px 14px; }
+  .app-sidebar nav a.active{ border-right: none; }
+  .app-content{ padding: 24px 20px; }
 }
