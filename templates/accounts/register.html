@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Регистрация — Peony CRM{% endblock %}
+{% block content %}
+<div class="page">
+  <div class="card" x-data="{ mode: '{% if form.invite_code.value %}join{% else %}create{% endif %}' }">
+    <h1 class="page-title">Регистрация</h1>
+
+    {% if form.non_field_errors %}
+      <div class="non-field-errors">{{ form.non_field_errors|striptags }}</div>
+    {% endif %}
+
+    <div class="toggle-row">
+      <button type="button" :class="{ active: mode === 'create' }" @click="mode = 'create'">Создать организацию</button>
+      <button type="button" :class="{ active: mode === 'join' }" @click="mode = 'join'">У меня есть код</button>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+
+      {% for field in form %}
+        {% if field.name == "organization_name" %}
+          <div class="field" x-show="mode === 'create'">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        {% elif field.name == "invite_code" %}
+          <div class="field" x-show="mode === 'join'">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        {% else %}
+          <div class="field">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}<div class="help-text">{{ field.help_text }}</div>{% endif %}
+            {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      <button type="submit" class="btn">Зарегистрироваться</button>
+    </form>
+
+    <div class="form-footer">Уже есть аккаунт? <a href="{% url 'login' %}">Войти</a></div>
+  </div>
+</div>
+{% endblock %}

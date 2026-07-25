@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Кабинет — Peony CRM{% endblock %}
+{% block content %}
+<div class="page wide">
+  <div class="card">
+    <h1 class="page-title">Добро пожаловать, {{ user.username }}</h1>
+
+    <div class="dash-row"><span class="k">Роль</span><span class="v">{{ user.get_role_display }}</span></div>
+    <div class="dash-row"><span class="k">Организация</span><span class="v">{{ user.organization.name }}</span></div>
+    {% if user.role == "owner" %}
+      <div class="dash-row">
+        <span class="k">Код приглашения</span>
+        <span class="v"><code class="invite-code">{{ user.organization.invite_code }}</code></span>
+      </div>
+    {% endif %}
+
+    <p class="form-footer" style="margin-top:24px;">
+      Сделки, задачи, чат и аналитика появятся здесь на следующих этапах.
+    </p>
+  </div>
+</div>
+{% endblock %}

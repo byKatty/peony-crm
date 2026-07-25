@@ -1,0 +1,179 @@
+/* Functional styling for auth/dashboard pages — reuses the landing page's
+   palette and fonts for consistency, but deliberately skips the glass cards,
+   petals and animations. Full design pass on these pages is a later stage. */
+
+:root{
+  --bg: #FFF7F9;
+  --bg-soft: #FFEFF4;
+  --ink: #2B1622;
+  --ink-soft: #6B4A57;
+  --ink-faint: #8A5F6E;
+  --petal: #F2578B;
+  --petal-deep: #B9316A;
+  --petal-light: #FFD3E4;
+  --leaf-deep: #5F8360;
+  --error: #C0392B;
+  --radius-md: 20px;
+  --radius-sm: 14px;
+  --font-display: 'Lora', Georgia, serif;
+  --font-body: 'Instrument Sans', -apple-system, sans-serif;
+}
+
+*{ box-sizing: border-box; }
+body{
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+.demo-banner{
+  background: linear-gradient(90deg, var(--petal-deep), var(--petal));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 20px;
+}
+
+header.site-header{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 28px;
+  border-bottom: 1px solid rgba(178,50,100,0.1);
+}
+.logo{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+header.site-header nav a{
+  color: var(--ink-soft);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  margin-left: 18px;
+}
+header.site-header nav a:hover{ color: var(--petal-deep); }
+
+.page{
+  max-width: 480px;
+  margin: 64px auto;
+  padding: 0 24px;
+}
+.page.wide{ max-width: 640px; }
+
+.card{
+  background: #fff;
+  border: 1px solid rgba(178,50,100,0.12);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: 0 14px 40px -18px rgba(178,50,100,0.22);
+}
+
+h1.page-title{
+  font-family: var(--font-display);
+  font-size: 26px;
+  margin: 0 0 22px;
+  color: var(--ink);
+}
+
+.field{ margin-bottom: 18px; }
+.field label{
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+.field input[type="text"],
+.field input[type="password"],
+.field input[type="email"]{
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid rgba(178,50,100,0.18);
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--bg);
+}
+.field input:focus{
+  outline: none;
+  border-color: var(--petal);
+}
+.field .help-text{ font-size: 12.5px; color: var(--ink-faint); margin-top: 5px; }
+.field .errorlist{
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  color: var(--error);
+  font-size: 13px;
+}
+
+.toggle-row{ display: flex; gap: 10px; margin-bottom: 22px; }
+.toggle-row button{
+  flex: 1;
+  padding: 10px;
+  border-radius: 100px;
+  border: 1.5px solid rgba(178,50,100,0.18);
+  background: #fff;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--ink-soft);
+}
+.toggle-row button.active{
+  background: var(--petal);
+  border-color: var(--petal);
+  color: #fff;
+}
+
+.btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 100px;
+  border: none;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--petal), var(--petal-deep));
+  color: #fff;
+}
+.btn:hover{ opacity: 0.92; }
+
+.form-footer{
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+.form-footer a{ color: var(--petal-deep); font-weight: 600; }
+
+.non-field-errors{
+  background: #FDEDEC;
+  color: var(--error);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+.dash-row{ display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px dashed rgba(178,50,100,0.15); }
+.dash-row:last-child{ border-bottom: none; }
+.dash-row .k{ color: var(--ink-faint); min-width: 160px; }
+.dash-row .v{ font-weight: 600; }
+
+code.invite-code{
+  background: var(--bg-soft);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+}
