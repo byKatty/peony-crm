@@ -19,9 +19,6 @@ db.sqlite3-journal
 # Env / secrets
 .env
 
-# Docker
-postgres_data/
-
 # Editors / OS
 .vscode/
 .idea/

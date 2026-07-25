@@ -59,6 +59,19 @@ header.site-header nav a{
   margin-left: 18px;
 }
 header.site-header nav a:hover{ color: var(--petal-deep); }
+.logout-form{ display: inline; margin: 0 0 0 18px; }
+.logout-form button{
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 14px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.logout-form button:hover{ color: var(--petal-deep); }
 
 .page{
   max-width: 480px;

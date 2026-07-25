@@ -4,40 +4,44 @@
 
 ## Стек
 
-- Django 5 + PostgreSQL 16
-- Celery + Redis (напоминания о задачах)
-- Docker + docker-compose
-- Django-шаблоны + Alpine.js (фронтенд, подключается на более позднем этапе)
+- Django 5 (SQLite локально; Postgres поддерживается через `DATABASE_URL`, если понадобится позже)
+- Celery + Redis — задел под напоминания о задачах, пока не запускается локально
+- Django-шаблоны + Alpine.js (фронтенд, полноценный дизайн подключается на более позднем этапе)
 
 ## Статус
 
-Сейчас реализован **этап 1**: репозиторий, Docker-окружение, скелет Django, подключение Postgres, кастомная модель `User` (роли owner/manager/employee) и `Organization`/`Tariff`. Аутентификация, инвайт-коды, сделки, задачи, чат, аналитика и AI-тизер — следующие этапы.
+Реализованы:
+- **Этап 1** — репозиторий, скелет Django, кастомная модель `User` (роли owner/manager/employee), `Organization`/`Tariff`.
+- **Этап 2** — регистрация (создание организации либо вход по инвайт-коду), логин/логаут, заглушка личного кабинета, сид-команда с демо-аккаунтами.
 
-## Запуск (локально, через Docker)
+Сделки, задачи, чат, аналитика и AI-тизер — следующие этапы.
+
+## Запуск локально
 
 ```bash
-cp .env.example .env        # уже скопирован для локальной разработки, но проверьте значения
-docker compose build
-docker compose up -d db redis
-docker compose run --rm web python manage.py migrate
-docker compose up
+python -m venv venv
+venv\Scripts\activate          # Windows
+pip install -r requirements.txt
+python manage.py migrate
+python manage.py seed_demo     # создаст тарифы и 4 демо-аккаунта, пароли выведет в консоль
+python manage.py runserver
 ```
 
-Приложение поднимется на `http://localhost:8000/`, админка — на `http://localhost:8000/admin/`.
+Приложение — `http://localhost:8000/`, регистрация — `/register/`, вход — `/login/`.
 
-Создать администратора:
+Создать отдельного суперюзера для `/admin/` (помимо того, что уже создаёт `seed_demo`):
 
 ```bash
-docker compose run --rm web python manage.py createsuperuser
+python manage.py createsuperuser
 ```
 
 ## Структура проекта
 
 ```
 apps/
-  accounts/        # кастомная модель User
+  accounts/        # кастомная модель User, регистрация/логин, seed_demo
   organizations/   # Organization, Tariff
-config/            # settings, urls, celery
+config/            # settings, urls, celery (задел, не запускается локально)
 static/
 templates/
 ```

@@ -56,10 +56,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+# SQLite by default — no external service required for local dev. Set
+# DATABASE_URL (e.g. to a Postgres URL) to use a different database.
 DATABASES = {
     "default": env.db(
         "DATABASE_URL",
-        default="postgres://peony:peony@db:5432/peony",
+        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
     )
 }
 
@@ -87,9 +89,11 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Celery — broker/result backend both on Redis, matches the redis service in docker-compose.
-CELERY_BROKER_URL = env("REDIS_URL", default="redis://redis:6379/0")
-CELERY_RESULT_BACKEND = env("REDIS_URL", default="redis://redis:6379/0")
+# Celery — not run locally for now (no Redis without Docker). Settings stay in
+# place so the scaffold works as soon as a broker is available; nothing in the
+# app dispatches a real task yet, so this being unreachable doesn't break anything.
+CELERY_BROKER_URL = env("REDIS_URL", default="redis://localhost:6379/0")
+CELERY_RESULT_BACKEND = env("REDIS_URL", default="redis://localhost:6379/0")
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_TIMEZONE = TIME_ZONE
